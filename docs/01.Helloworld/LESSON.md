@@ -50,6 +50,7 @@ Think of TOLK as a friendly way to write smart contracts for the TON blockchain 
 💡 **Key Takeaways**
 - This is the basic structure of every TOLK contract
 - The interaction with the contract is done through wrappers and blueprint sdk
+- Strings are handled through cell type in TOLK, [cell](https://docs.ton.org/v3/concepts/dive-into-ton/ton-blockchain/cells-as-data-storage) is the most basic unit of storage in TVMs
 - To interact with this contract you need to click <kbd style="background-color: #4CAF50; color: white; padding: 5px 10px; border-radius: 4px;">Deploy</kbd> first and then <kbd style="background-color: #2196F3; color: white; padding: 5px 10px; border-radius: 4px;">Get Message</kbd> button
 
 

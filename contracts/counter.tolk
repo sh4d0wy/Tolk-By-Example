@@ -2,7 +2,7 @@ tolk 1.0
 
 // this struct defines storage layout of the contract
 struct Storage {
-    id: uint32  // required to allow multiple independent counter instances, since the contract address depends on its initial state
+    id: uint32  
     counter: uint32 // the current counter value
 }
 
@@ -32,12 +32,10 @@ type AllowedMessage = IncreaseCounter | ResetCounter
 
 // the main entrypoint: called when a contract receives an message from other contracts
 fun onInternalMessage(in: InMessage) {
-    // use `lazy` to defer loading fields until they are accessed
     val msg = lazy AllowedMessage.fromSlice(in.body);
 
     match (msg) {
         IncreaseCounter => {
-            // load contract storage lazily (efficient for large or partial reads/updates)
             var storage = lazy Storage.load();
 
             storage.counter += msg.increaseBy;
@@ -50,20 +48,9 @@ fun onInternalMessage(in: InMessage) {
             storage.counter = 0;
             storage.save();
         }
-
-        else => {
-            // ignore empty messages, "wrong opcode" for others
-            assert (in.body.isEmpty()) throw 0xFFFF
-        }
     }
 }
 
-// a handler for bounced messages (not used here, may be ommited)
-fun onBouncedMessage(in: InMessageBounced) {
-}
-
-// get methods are a means to conveniently read contract data using, for example, HTTP APIs
-// note that unlike in many other smart contract VMs, get methods cannot be called by other contracts
 get fun currentCounter(): int {
     val storage = lazy Storage.load();
     return storage.counter;
